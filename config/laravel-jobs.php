@@ -38,7 +38,7 @@ return [
     |
     */
     'employer_gate' => [
-        'column'   => env('LARAVEL_JOBS_EMPLOYER_STATUS_COLUMN', 'status'),
+        'column' => env('LARAVEL_JOBS_EMPLOYER_STATUS_COLUMN', 'status'),
         'approved' => env('LARAVEL_JOBS_EMPLOYER_APPROVED_VALUE', 'approved'),
     ],
 
@@ -51,8 +51,8 @@ return [
     'allow_input_user_id' => env('LARAVEL_JOBS_ALLOW_INPUT_USER_ID', false),
 
     'routes' => [
-        'enabled'    => true,
-        'prefix'     => 'api/jobs',
+        'enabled' => true,
+        'prefix' => 'api/jobs',
         'middleware' => ['api'],
     ],
 
