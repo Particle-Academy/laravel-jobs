@@ -8,11 +8,8 @@ use Illuminate\Http\Request;
 use ParticleAcademy\LaravelJobs\Exceptions\CandidateNotResolvedException;
 
 /**
- * Resolves the candidate's user id for the current request.
- *
- * Mirrors laravel-courses' LearnerResolver: prefer the authenticated user, and
- * fall back to an explicit id for server-to-server callers and tests. Hosts can
- * switch the fallback off.
+ * The authenticated candidate, unless the host explicitly trusts input identities.
+ * A fallback is an opt-in for already-authenticated internal integrations.
  */
 class CandidateResolver
 {
@@ -24,7 +21,9 @@ class CandidateResolver
             return $user->getAuthIdentifier();
         }
 
-        if (config('laravel-jobs.allow_input_user_id', true)) {
+        // Default FALSE. A caller-supplied identity is trusted only where the host
+        // has said so in its own config.
+        if ((bool) config('laravel-jobs.allow_input_user_id', false)) {
             $explicit = $request->input('user_id') ?? $request->header('X-Candidate-Id');
 
             if ($explicit !== null && $explicit !== '') {
@@ -32,8 +31,11 @@ class CandidateResolver
             }
         }
 
+        // Says nothing about how to become someone else. The previous message —
+        // "Authenticate the request or supply user_id" — told an unauthenticated
+        // caller precisely how to spoof a candidate, in the response body.
         throw new CandidateNotResolvedException(
-            'Unable to resolve candidate. Authenticate the request or supply user_id.',
+            'Unable to resolve the candidate for this request.',
         );
     }
 

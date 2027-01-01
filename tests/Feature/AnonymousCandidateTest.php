@@ -30,7 +30,7 @@ class AnonymousCandidateTest extends TestCase
     {
         $this->getJson('/api/jobs/my-applications')
             ->assertStatus(401)
-            ->assertJsonPath('message', 'Unable to resolve candidate. Authenticate the request or supply user_id.');
+            ->assertJsonPath('message', 'Unable to resolve the candidate for this request.');
     }
 
     public function test_applying_anonymously_is_unauthorized_not_an_error(): void

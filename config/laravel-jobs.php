@@ -47,6 +47,9 @@ return [
     | Route mounting
     |--------------------------------------------------------------------------
     */
+    // Off by default. Only enable behind a host-controlled authentication boundary.
+    'allow_input_user_id' => env('LARAVEL_JOBS_ALLOW_INPUT_USER_ID', false),
+
     'routes' => [
         'enabled'    => true,
         'prefix'     => 'api/jobs',

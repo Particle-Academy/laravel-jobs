@@ -4,6 +4,13 @@ Laravel package for job boards — employer job postings, a public listing, and
 candidate applications. The server half of the Fancy UI job board; the React
 half is [`@particle-academy/job-board`](https://github.com/Particle-Academy/job-board).
 
+## Candidate identity
+
+Candidate HTTP endpoints require an authenticated identity by default. The
+`allow_input_user_id` setting is false. Internal integrations that deliberately
+enable it must protect their routes with their own authentication. Publishing
+still checks the configured employer approval column when a query omitted it.
+
 ## Install
 
 ```sh

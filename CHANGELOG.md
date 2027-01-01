@@ -10,6 +10,18 @@ upgrading.
 
 ## [Unreleased]
 
+## 0.1.1 — 2027-01-01
+
+### Security
+- Candidate HTTP endpoints previously trusted an unauthenticated input identity
+  by default; this is now off. **Consumer action:** authenticate candidate requests.
+  Internal callers may explicitly enable `allow_input_user_id` only behind their
+  own authentication boundary. Authentication failure no longer recommends input identities.
+- A partially loaded employer could bypass its configured publishing approval.
+  The gate now reads an omitted existing column before deciding, and refuses
+  when it cannot verify approval. **Consumer action:** upgrade; no API changes.
+
+
 ## 0.1.0 — 2026-08-01
 
 **First published release.** Job postings and applications for Laravel, with host-supplied employer/user models and deny-by-default authorization (`AuthorizesEmployers`, `GatesPublishing`) — removing a host binding switches the feature off rather than opening it up.

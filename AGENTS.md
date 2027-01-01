@@ -40,6 +40,9 @@ employer          user (both host-owned, resolved from config)
 - **`PublishDecision` carries a `code` and `meta` on denial** so a host's own UI
   can react — send the employer to checkout, show a quota — rather than printing
   a generic error. Keep denials informative.
+- **Candidate identity defaults to the authenticated user.** Input/header identity
+  is off unless the host explicitly enables `allow_input_user_id` behind its own
+  authentication boundary.
 - **Anonymous applications are supported deliberately.** `ApplicationService::submit()`
   takes `int|string $userId`, and the suite covers the anonymous case. Don't
   assume an authenticated applicant.
